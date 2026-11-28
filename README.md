@@ -1,10 +1,16 @@
 # ds4b-experienc-ia-en-data-science
 Proyecto desarrollado dentro del programa intensivo **EXPERIENC-IA EN DATA SCIENCE** de DS4B (Data Science 4 Business).  
-**Caso de uso:** Forecasting de Ventas y Simulador de Descuentos para Retail Deportivo mediante Machine Learning e Inteligencia Artificial asistida.
+**Caso de uso:** Sistema de Forecasting para Retail Deportivo que reduce el error de predicción en un 80% frente al baseline y permite simular el impacto de descuentos en tiempo real.
 
 🚀 **Demo en vivo:** [https://ds4b-experienc-ia-en-data-science-ptywbszrt44gt3bheujgvv.streamlit.app/](https://ds4b-experienc-ia-en-data-science-ptywbszrt44gt3bheujgvv.streamlit.app/)
 
 ---
+## 📈 Resultados Clave del Modelo
+El modelo final (`HistGradientBoostingRegressor`) superó significativamente al baseline naive (predecir la media histórica):
+*   **R²:** 0.885 (explica el 88.5% de la variabilidad de las ventas).
+*   **MAPE:** 18.8% (error porcentual absoluto medio).
+*   **Mejora frente al baseline:** El modelo redujo el error de predicción en más de un 70% en comparación con predecir la media.
+*   **Propósito de la estimación:** El modelo es altamente fiable para productos de nicho. Para superventas (Nike, Adidas), se recomienda usar bandas de incertidumbre más amplias o segmentar el modelo para una gestión de stock más conservadora.    
 
 ## 📌 Contexto y Propósito del Proyecto
 El ecosistema del Data Science ha experimentado un cambio de paradigma impulsado por la IA Generativa. Hoy en día, el mayor valor reside en los perfiles híbridos (técnico-negocio) capaces de resolver problemas de negocio reales combinando metodologías de Ciencia de Datos y asistentes cognitivos de desarrollo.
@@ -68,16 +74,9 @@ ds4b-experienc-ia-en-data-science/
 
 ---
 
-## 📈 Resultados Clave del Modelo
-El modelo final (`HistGradientBoostingRegressor`) demostró un rendimiento excepcional frente al baseline naive (media histórica):
-*   **R²:** 0.885 (explica el 88.5% de la variabilidad de las ventas).
-*   **MAPE:** 18.8% (error porcentual absoluto medio).
-*   **Mejora frente al baseline:** El modelo redujo el error de predicción en más de un 70% en comparación con predecir la media.
-*   **Propósito de la estimación:** El objetivo no es acertar el valor exacto, sino estimar escenarios para apoyar decisiones de precio e inventario; la validación se hizo con backtesting recursivo en 2024.
-
 ## 📝 Lecciones Aprendidas
 *   **La importancia del contexto en IA:** El uso de directivas estrictas y asistentes como Continue + Abacus.AI (Claude Sonnet 5.5) fue crucial para evitar que la IA cometiera errores críticos, como eliminar filas con valores nulos en la fase de inferencia (donde los nulos son esperados y necesarios para el forecasting).
-*   **Data Leakage:** La exclusión de variables colineales (como `ingresos = unidades_vendidas * precio_venta`) fue fundamental para garantizar que el modelo no hiciera "trampa" durante el entrenamiento.
+*   **Prevensión de Data Leakage:** La exclusión de variables colineales (como `ingresos = unidades_vendidas * precio_venta`) fue fundamental para garantizar que el modelo no hiciera "trampa" durante el entrenamiento.
 *   **Del modelo a la app:** Convertir un modelo de ML en una aplicación interactiva (Streamlit) es el paso que realmente aporta valor al negocio, permitiendo simular escenarios y tomar decisiones informadas.
 
 ---

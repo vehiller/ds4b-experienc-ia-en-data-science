@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Si usas este software, por favor cítalo como se indica."
+authors:
+  - family-names: "D'windt"
+    given-names: "Vehiller"
+title: "DS4B Forecasting & Simulator"
+version: 1.0.0
+date-released: 2026-11-23
+url: "https://github.com/vehiller/ds4b-experienc-ia-en-data-science"

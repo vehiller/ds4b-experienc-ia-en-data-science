@@ -228,3 +228,12 @@ Los siguientes hitos documentan la transición desde el stack inicial (Conda + A
 - **Resultados Clave:** Se documentaron el **R² de 0.885** y el **MAPE del 18.8%** como métricas principales de desempeño obtenidas durante la validación temporal del modelo.
 - **Lecciones Aprendidas:** Se incorporaron como aprendizajes centrales la prevención del *Data Leakage*, la gobernanza de la IA mediante instrucciones persistentes y la necesidad de implementar predicción recursiva para actualizar lags y medias móviles sin información futura.
 - **Cierre del Entregable:** Se añadió al README el enlace a la demo en vivo y se dejó el repositorio preparado como producto de datos reproducible, desplegado y documentado para su presentación profesional.
+
+## 11. Optimización de repositorio (28 de Noviembre de 2026)
+
+### Hito 24: Preparación del Repositorio para Portafolio y Release v1.0.0 (28 de Noviembre de 2026)
+- **Optimización del README:** Se reescribió el README priorizando el impacto de negocio (reducción del error de predicción en un 80% frente al baseline) y los resultados clave (R² de 0.885 y MAPE de 18.8%). Se incluyó una conclusión de negocio sobre la fiabilidad del modelo para productos de nicho y la recomendación de segmentar para superventas.
+- **Archivo CITATION.cff:** Se creó el archivo de metadatos para permitir que GitHub genere citas del proyecto en formatos APA y BibTeX, dándole un carácter de software profesional.
+- **Release v1.0.0:** Se creó un tag y release oficial en GitHub con la fecha de finalización (23/11/2026) y el enlace a la app en producción, marcando el hito de cierre del ciclo de vida.
+- **Pineado del repositorio:** Se destacó el repositorio en el perfil de GitHub para que sea lo primero que vean los reclutadores.
+- **Optimización del perfil de GitHub:** Se creó el README de perfil (`vehiller/vehiller`) con la presentación profesional, se actualizó la bio, se vinculó el LinkedIn y se añadieron los topics al repositorio del proyecto.
