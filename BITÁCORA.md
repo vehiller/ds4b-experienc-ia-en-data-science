@@ -2,7 +2,7 @@
 > **Proyecto:** ds4b-experienc-ia-en-data-science  
 > **Programa:** Experienc-IA en Data Science (DS4B - Data Science 4 Business)  
 > **Fecha de Creación del Repositorio:** 8 de Noviembre de 2026  
-> **Fecha de Última Actualización:** 22 de Noviembre de 2026  
+> **Fecha de Última Actualización:** 23 de Noviembre de 2026
 > **Propósito:** Registro exhaustivo de decisiones técnicas, gobernanza de IA, configuración del entorno y evolución del ciclo de vida del dato.
 
 ---
@@ -198,3 +198,33 @@ Los siguientes hitos documentan la transición desde el stack inicial (Conda + A
 - **Auditoría de Errores:** Se analizaron los errores por producto y por periodos de 10 días. Los resultados no fueron uniformes: productos como Domyos mostraron MAE bajo, mientras que los superventas Nike y Adidas tuvieron errores mayores. El MAE agregado aumentó progresivamente en los tres periodos de noviembre, aunque la evolución varió entre productos. Para Black Friday se compararon las ventas reales y predichas de los 24 productos, con un MAE agregado de 2.290 unidades.
 - **Reentrenamiento Final:** Se reentrenó el modelo con todos los datos históricos disponibles (2021-2024), un total de 2.880 registros, para incorporar la información más reciente y prepararlo para predicciones futuras.
 - **Explicabilidad y Exportación:** Se calculó la importancia de variables mediante *Permutation Importance*, identificando los lags y las variables de calendario entre los factores más relevantes. El modelo final se empaquetó con `joblib` y se exportó a `models/modelo_final.joblib`, listo para su integración en el despliegue (por ejemplo, Streamlit).
+
+## 10. Procesamiento de Inferencia y Despliegue (23 de Noviembre de 2026)
+
+### Hito 21: Procesamiento para Predicción e Inferencia (23 de Noviembre de 2026)
+- **Generación del Código:** Se utilizó Continue junto con [Abacus.AI](https://abacus.ai/) (Claude Sonnet 5.5) para generar el código de preparación de datos, tras encontrar fallos en las propuestas de Copilot.
+- **Variables Históricas:** Se calcularon los lags de ventas y las medias móviles antes del filtro temporal, utilizando el periodo completo disponible, incluida la ventana del 25 al 31 de octubre, para aportar historial a las predicciones de noviembre.
+- **Nulos en Forecasting:** Se preservaron los valores nulos de los lags de noviembre, esperados cuando se generan predicciones sin disponer de las ventas reales de esos días. Se corrigió la propuesta de aplicar `dropna`, que habría eliminado registros necesarios para la inferencia.
+- **Alineación de Predictoras:** Se alinearon las columnas One-Hot del conjunto de inferencia con las de `X_train`, rellenando con `0` las columnas ausentes y validando mediante `assert` que los nombres y el orden de las predictoras coincidan.
+- **Filtrado y Exportación:** Tras completar las transformaciones y el cálculo de las variables históricas, se filtraron los registros de noviembre: 720 observaciones (24 productos × 30 días). El resultado se guardó en `data/processed/inferencia_df_trasnformado.csv`.
+- **Estructura del Dataset:** El archivo de inferencia contiene 76 columnas predictoras, frente a las 78 del conjunto de referencia del instructor, porque se excluyeron `fecha` y `producto_id`, que no se utilizan como entradas del modelo.
+- **Lecciones Aprendidas:** En forecasting, la preparación de inferencia debe respetar la disponibilidad temporal de los datos: se calculan los lags antes de filtrar, se conservan los nulos esperados cuando aún no hay observaciones reales y se alinean las predictoras con el esquema del entrenamiento. Aplicar `dropna` sin considerar este contexto puede descartar datos válidos para generar predicciones.
+
+### Hito 22: Desarrollo y Despliegue de la App de Simulación
+- **Documentación del Esquema de Inferencia:** Se documentaron en `instructions.md` las 76 variables exactas que espera el modelo, excluyendo las columnas de texto originales que se reservaron exclusivamente para el proceso de One-Hot Encoding.
+- **Desarrollo del Simulador:** Se creó `app/app.py` como una aplicación de Streamlit para simular las ventas diarias y analizar el impacto de diferentes escenarios comerciales sobre el pronóstico.
+- **Predicción Recursiva:** La aplicación actualiza los lags con las predicciones obtenidas día a día y recalcula iterativamente las medias móviles, de forma que cada nuevo pronóstico aprovecha el historial generado en los pasos anteriores.
+- **Adaptación al CSV Procesado:** Se utilizó `precio_competencia` para la simulación de escenarios, ya que el archivo procesado no conserva las columnas individuales de los competidores. También se ajustó la lógica de descuentos al signo negativo observado en el CSV base.
+- **Visualización Interactiva:** Se incorporaron tarjetas KPI, un gráfico temporal que destaca el Black Friday y una tabla interactiva con el detalle diario de las predicciones y variables comerciales simuladas.
+- **Selección del Servicio de Despliegue:** Se descartó Vercel por no ofrecer soporte directo para aplicaciones Streamlit y se eligió Streamlit Community Cloud como plataforma adecuada para publicar el simulador.
+- **Reproducibilidad de Dependencias:** Se generó `requirements.txt` mediante `pip freeze` para congelar las versiones de las dependencias utilizadas y facilitar el despliegue reproducible de la aplicación.
+
+### Hito 23: Despliegue en Producción y Documentación Final
+- **Selección de la Plataforma:** Se confirmó **Streamlit Community Cloud** como plataforma de producción, descartando Vercel y Firebase debido a sus limitaciones técnicas para soportar las conexiones WebSocket requeridas por Streamlit.
+- **Congelación del Entorno:** Se generó `requirements.txt` con `pip freeze` a partir del entorno Conda `forecasting`, asegurando que la plataforma reproduzca las versiones exactas de las dependencias utilizadas en el desarrollo.
+- **Publicación de la Aplicación:** El simulador se desplegó exitosamente y quedó disponible en producción mediante [Streamlit Community Cloud](https://ds4b-experienc-ia-en-data-science-ptywbszrt44gt3bheujgvv.streamlit.app/).
+- **Reescritura del README:** Se reformuló `README.md` como la vitrina del portafolio del proyecto, presentando la solución de principio a fin y facilitando su evaluación técnica y comercial.
+- **Actualización del Stack Tecnológico:** Se corrigió la documentación del modelo para identificar `HistGradientBoostingRegressor` en lugar de XGBoost e se incorporaron Continue y [Abacus.AI](https://abacus.ai/) como componentes del flujo asistido de desarrollo.
+- **Resultados Clave:** Se documentaron el **R² de 0.885** y el **MAPE del 18.8%** como métricas principales de desempeño obtenidas durante la validación temporal del modelo.
+- **Lecciones Aprendidas:** Se incorporaron como aprendizajes centrales la prevención del *Data Leakage*, la gobernanza de la IA mediante instrucciones persistentes y la necesidad de implementar predicción recursiva para actualizar lags y medias móviles sin información futura.
+- **Cierre del Entregable:** Se añadió al README el enlace a la demo en vivo y se dejó el repositorio preparado como producto de datos reproducible, desplegado y documentado para su presentación profesional.
